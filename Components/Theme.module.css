@@ -1,0 +1,30 @@
+.toggleButton {
+    width: 50px;
+    height: 26px;
+    border-radius: 13px; /* fixed typo */
+    background-color: #ccc;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+.slider {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: white;
+    transition: transform 0.3s ease;
+    position: absolute;
+}
+
+[data-theme='dark'] .toggleButton .slider {
+    transform: translateX(24px);
+}
+
+[data-theme='dark'] .toggleButton {
+    background-color: #555
+}
