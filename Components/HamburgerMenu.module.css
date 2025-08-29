@@ -39,14 +39,14 @@
  
   .menuOpen {
     display: block;
-    position: fixed; /* Change from absolute to fixed */
-    top: 60px; /* Adjust based on your header height */
-    left: 10px; /* Add some left spacing */
+    position: fixed; 
+    top: 60px; 
+    left: 10px; 
     background-color: white;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     width: 200px;
-    max-height: calc(100vh - 80px); /* Prevent menu from extending beyond viewport */
-    overflow-y: auto; /* Add scroll if content is too long */
+    max-height: calc(100vh - 80px); 
+    overflow-y: auto; 
     z-index: 1000;
     border-radius: 4px;
   }

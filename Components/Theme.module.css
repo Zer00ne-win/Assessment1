@@ -1,7 +1,7 @@
 .toggleButton {
     width: 50px;
     height: 26px;
-    border-radius: 13px; /* fixed typo */
+    border-radius: 13px; 
     background-color: #ccc;
     cursor: pointer;
     border: none;
