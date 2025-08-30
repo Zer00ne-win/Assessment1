@@ -8,9 +8,10 @@
   --text-color: #ededed;
 }
 
-[data-theme='dark'] {
-  --background-color: #121212;
-  --text-color: #ffffff;
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 html,
@@ -23,17 +24,21 @@ body {
   background-color: var(--background-color);
   color: var(--text-color);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s ease, color ;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.main-content {
+  flex: 1;
+  padding: 2rem;
 }
 
 a {
   color: inherit;
   text-decoration: none;
 }
+
 
