@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './HamburgerMenu.module.css';
 
 interface NavLink {
@@ -15,6 +16,7 @@ interface HamburgerMenuProps {
 
 const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ navLinks }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
@@ -29,13 +31,21 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ navLinks }) => {
       </div>
       <nav className={isOpen ? styles.menuOpen : styles.menu}>
         <ul>
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <Link href={link.href} onClick={() => setIsOpen(false)}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  onClick={() => setIsOpen(false)}
+                  className={isActive ? styles.activeLink : undefined}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </div>

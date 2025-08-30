@@ -1,7 +1,8 @@
 'use client'
 
-import React, { useState, useEffect, use } from 'react';
+import React from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './Navbar.module.css';
 
 interface NavLink {
@@ -14,20 +15,15 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ navLinks }) => {
-  const [activePath, setActivePath] = useState('');
-
-  useEffect(() => {
-    setActivePath(window.location.pathname);
-  }, []);
+  const pathname = usePathname();
 
   return (
     <nav className={styles.navbar}>
       {navLinks.map((link) => {
-        const linkClassName = activePath === link.href
-        ? `${styles.link} ${styles.active}`
-        : styles.link;
+        const isActive = pathname === link.href;
+        const linkClassName = isActive ? `${styles.link} ${styles.active}` : styles.link;
         return (
-          <Link key={link.label} href={link.href} className={linkClassName}>
+          <Link key={link.label} href={link.href} className={linkClassName} aria-current={isActive ? 'page' : undefined}>
             {link.label}
           </Link>
         );

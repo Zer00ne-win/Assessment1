@@ -11,22 +11,42 @@
   }
 }
 
+/* Base link styles using theme vars */
 .link {
   padding: 0.5rem 0.75rem;
   border-radius: 0.375rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #1f2937;
+  color: var(--text-color);
   text-decoration: none;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  line-height: 1.2;
 }
 
+/* Light theme hover */
 .link:hover {
-  background-color: #374151;
-  color: #ffffff;
+  background-color: #37415110; /* subtle tint */
 }
 
+/* Active state (shared) */
 .active {
   background-color: #111827;
+  color: #ffffff; /* ensure contrast even if --text-color is light */
+}
+
+/* Dark theme refinements */
+[data-theme='dark'] .navbar .link:hover {
+  background-color: #272f3a; /* slightly lighter than active */
+  color: var(--text-color);
+}
+
+[data-theme='dark'] .navbar .active {
+  background-color: #3b4757; /* lighter so it stands out from very dark bg */
   color: #ffffff;
+}
+
+/* Focus accessibility */
+.link:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
 }
