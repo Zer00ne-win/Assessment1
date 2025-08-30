@@ -22,9 +22,12 @@ const Header = () => {
                 </Link>
                 <span className={styles.studentNumber}>2245497</span>
             </div>
-            <div className={styles.navWrapper}>
+            <div className={styles.navCenter}>
                 <Navbar navLinks={navLinks} />
+            </div>
+            <div className={styles.navRight}>
                 <HamburgerMenu navLinks={navLinks} />
+                <Theme />
             </div>
         </header>
     );

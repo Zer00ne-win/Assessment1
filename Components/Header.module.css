@@ -1,6 +1,7 @@
 .header {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  /* Creates three columns: left and right take up equal space, center is auto-sized */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 1rem 2rem;
   background-color: var(--background-color);
@@ -8,10 +9,13 @@
   border-bottom: 1px solid #eaeaea;
 }
 
+/* --- Left Section --- */
 .brand {
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  /* Ensures it stays on the left */
+  justify-self: start; 
 }
 
 .title {
@@ -22,4 +26,19 @@
 .studentNumber {
   font-size: 1rem;
   color: #555;
+}
+
+/* --- Center Section --- */
+.navCenter {
+  /* This centers the navbar within the middle grid column */
+  justify-self: center;
+}
+
+/* --- Right Section --- */
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  /* This pushes the content to the far right */
+  justify-self: end;
 }
