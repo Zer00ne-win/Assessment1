@@ -1,8 +1,19 @@
 'use client'
-import { useState } from 'react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import styles from './HamburgerMenu.module.css';
 
-const HamburgerMenu = () => {
+interface NavLink {
+  href: string;
+  label: string;
+}
+
+interface HamburgerMenuProps {
+  navLinks: NavLink[];
+}
+
+
+const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ navLinks }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -18,11 +29,13 @@ const HamburgerMenu = () => {
       </div>
       <nav className={isOpen ? styles.menuOpen : styles.menu}>
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/escape-room">Escape Room</a></li>
-          <li><a href="/court-room">Court Room</a></li>
-          <li><a href="/coding-races">Coding Races</a></li>
+          {navLinks.map((link) => (
+            <li key={link.label}>
+              <Link href={link.href} onClick={() => setIsOpen(false)}>
+                {link.label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </nav>
     </div>
