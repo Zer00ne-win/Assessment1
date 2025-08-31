@@ -1,0 +1,182 @@
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: rgba(128, 128, 128, 0.05);
+  border: 1px solid rgba(128, 128, 128, 0.1);
+  border-radius: 8px;
+}
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr; /* Left column is smaller */
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* --- Tab Headers Section --- */
+.tabHeaders {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.addButton {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.addButton:hover {
+  background-color: #1d4ed8;
+}
+
+.addButton:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.addButton:disabled:hover {
+  background-color: #9ca3af;
+}
+
+.tabList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tabItem, .activeTab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+.tabItem:last-child, .activeTab:last-child {
+  border-bottom: none;
+}
+
+.tabItem:hover {
+  background-color: #f0f0f0;
+}
+
+.activeTab {
+  background-color: #2563eb;
+  color: white;
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 0.5rem;
+}
+
+.removeButton:hover:not(:disabled) {
+  background-color: #dc2626 !important;
+}
+
+.activeTab .removeButton {
+    color: white;
+}
+
+/* --- Tab Content Section --- */
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.inputGroup label {
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.inputField, .textareaField {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.textareaField {
+  resize: vertical;
+  min-height: 150px;
+}
+
+/* --- Output Section Styles --- */
+.outputSection {
+  margin-top: 2rem;
+  border-top: 1px solid #ccc;
+  padding-top: 2rem;
+}
+
+.outputButton {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  background-color: #16a34a; /* Green */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.outputButton:hover {
+  background-color: #15803d;
+}
+
+.codeContainer {
+  position: relative;
+  margin-top: 1.5rem;
+  background-color: #2d2d2d;
+  color: #f1f1f1;
+  border-radius: 6px;
+  padding: 1rem;
+  max-height: 400px;
+  overflow: auto;
+}
+
+.codeContainer pre {
+    white-space: pre-wrap; /* Allows code to wrap */
+    word-wrap: break-word;
+}
+
+.copyButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #555;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
