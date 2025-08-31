@@ -8,8 +8,18 @@ const Theme = () => {
     const [theme, setTheme] = useState('light');
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'light';
-        setTheme(savedTheme);
+        // Check if user has a saved preference first.
+        const savedTheme = localStorage.getItem('theme');
+        
+        if (savedTheme) {
+            // Use saved preference
+            setTheme(savedTheme);
+        } else {
+            // First visit - use system preference as default.
+            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const defaultTheme = systemPrefersDark ? 'dark' : 'light';
+            setTheme(defaultTheme);
+        }
     }, []);
 
     useEffect(() => {

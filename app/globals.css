@@ -2,12 +2,16 @@
   --background-color: #ffffff;
   --text-color: #171717;
   --border-color: #e5e7eb;
+  --card-background: #ffffff;
+  --input-background: #ffffff;
 }
 
 [data-theme='dark'] {
-  --background-color: #0a0a0a;
-  --text-color: #ededed;
-  --border-color: #374151;
+  --background-color: #0f172a; /* Dark blue instead of black */
+  --text-color: #e2e8f0; /* Light blue-grey text */
+  --border-color: #334155; /* Medium blue-grey borders */
+  --card-background: #1e293b; /* Slightly lighter blue for cards */
+  --input-background: #334155; /* Medium blue for inputs */
 }
 
 * {
@@ -36,48 +40,6 @@ body {
 .main-content {
   flex: 1;
   padding: 2rem;
-}
-
-/* Mobile responsive padding */
-@media (max-width: 768px) {
-  .main-content {
-    padding: 1rem;
-  }
-}
-
-/* Ensure images are responsive */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Make tables responsive */
-table {
-  width: 100%;
-  overflow-x: auto;
-  display: block;
-  white-space: nowrap;
-}
-
-@media (max-width: 768px) {
-  table {
-    font-size: 14px;
-  }
-}
-
-/* Responsive text sizes */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 1.5rem;
-  }
-  
-  h2 {
-    font-size: 1.25rem;
-  }
-  
-  h3 {
-    font-size: 1.125rem;
-  }
 }
 
 a {

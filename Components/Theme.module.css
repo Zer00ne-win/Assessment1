@@ -2,29 +2,38 @@
     width: 50px;
     height: 26px;
     border-radius: 13px; 
-    background-color: #ccc;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b); /* Warm yellow/orange for light mode */
     cursor: pointer;
     border: none;
     display: flex;
     align-items: center;
     padding: 3px;
-    transition: background-color 0.3s ease;
+    transition: all 0.3s ease;
     position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.toggleButton:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
 }
 
 .slider {
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background-color: white;
-    transition: transform 0.3s ease;
+    background: radial-gradient(circle, #fff 30%, #ffd700 100%); /* Sun-like appearance */
+    transition: all 0.3s ease;
     position: absolute;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark theme styles */
+[data-theme='dark'] .toggleButton {
+    background: linear-gradient(135deg, #1e3a8a, #3730a3); /* Deep blue gradient for night */
 }
 
 [data-theme='dark'] .toggleButton .slider {
     transform: translateX(24px);
-}
-
-[data-theme='dark'] .toggleButton {
-    background-color: #555
+    background: radial-gradient(circle, #e5e7eb 20%, #9ca3af 100%); /* Moon-like appearance */
 }

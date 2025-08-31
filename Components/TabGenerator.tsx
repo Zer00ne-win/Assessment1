@@ -19,7 +19,7 @@ const TabGenerator: React.FC = () => {
 
     const activeTab = tabs.find(tab => tab.id === activeTabId);
 
-    // Load tabs from localStorage on mount.
+    // Load tabs from localStorage on mount
     useEffect(() => {
         const savedTabs = localStorage.getItem('tabGeneratorTabs');
         if (savedTabs) {
@@ -33,19 +33,19 @@ const TabGenerator: React.FC = () => {
         }
     }, []);
 
-    // Save tabs to localStorage whenever they change.
+    // Save tabs to localStorage whenever they change
     useEffect(() => {
         localStorage.setItem('tabGeneratorTabs', JSON.stringify(tabs));
     }, [tabs]);
 
     const handleAddTab = () => {
-        // Check the maximum number of tabs.
+        // Check if we've reached the maximum number of tabs
         if (tabs.length >= 15) {
             alert('Maximum of 15 tabs allowed');
             return;
         }
         
-        // Find the next available step number (filling gaps).
+        // Find the next available step number (filling gaps)
         const existingStepNumbers = tabs
             .map(tab => {
                 const match = tab.title.match(/^Step (\d+)$/);
@@ -71,100 +71,139 @@ const TabGenerator: React.FC = () => {
         setActiveTabId(newId);
     };
 
-    // Function to remove a tab.
     const handleRemoveTab = (idToRemove: number) => {
         if (tabs.length <= 1) return;
         const updatedTabs = tabs.filter(tab => tab.id !== idToRemove);
         setTabs(updatedTabs);
         if (activeTabId === idToRemove) {
             setActiveTabId(updatedTabs[0]?.id || 0);
-        } // Reset active tab if it was removed.
+        }
     };
 
-    // Function to update a tab's title or content.
     const handleUpdateTab = (field: 'title' | 'content', value: string) => {
         setTabs(tabs.map(tab =>
             tab.id === activeTabId ? {...tab, [field]: value } : tab
         ));
     };
     
-    // Function to generate the HTML code for the tabs.
     const handleGenerateCode = () => {
         const createTabId = (title: string): string => title.replace(/\s+/g, '');
 
         const tabLinks = tabs.map((tab, index) => 
-            `<li style="margin-bottom: -1px;">
-            <a style="color: #0d6efd; text-decoration: none; border: 1px solid transparent; border-top-left-radius: 0.375rem; border-top-right-radius: 0.375rem; padding: 0.5rem 1rem;" 
-               href="#"
-               onclick="openTab(event, '${createTabId(escapeHtml(tab.title))}')">
+            `<a href="#${createTabId(escapeHtml(tab.title))}" 
+               role="tab" 
+               aria-selected="${index === 0 ? 'true' : 'false'}" 
+               aria-controls="${createTabId(escapeHtml(tab.title))}"
+               tabindex="${index === 0 ? '0' : '-1'}"
+               style="color: #0d6efd; text-decoration: none; border: 1px solid transparent; border-top-left-radius: 0.375rem; border-top-right-radius: 0.375rem; padding: 0.5rem 1rem; margin-bottom: -1px; display: inline-block;" 
+               onclick="openTab(event, '${createTabId(escapeHtml(tab.title))}', this)">
                 ${escapeHtml(tab.title)}
-            </a>
-        </li>`
-        ).join('\n');
+            </a>`
+        ).join('\n        ');
 
         const tabContents = tabs.map((tab, index) => 
-            `<div id="${createTabId(escapeHtml(tab.title))}" class="tabcontent" style="display: ${index === 0 ? 'block' : 'none'}; padding: 1rem; border: 1px solid #dee2e6; border-top: none;">
-            <h3>${escapeHtml(tab.title)}</h3>
-            <p>${escapeHtml(tab.content).replace(/\n/g, '<br />')}</p>
-        </div>`
-        ).join('\n');
+            `<article id="${createTabId(escapeHtml(tab.title))}" 
+                      role="tabpanel" 
+                      aria-labelledby="${createTabId(escapeHtml(tab.title))}-tab"
+                      aria-hidden="${index === 0 ? 'false' : 'true'}"
+                      data-tab-content="true" 
+                      style="display: ${index === 0 ? 'block' : 'none'}; padding: 1rem; border: 1px solid #dee2e6; border-top: none; background-color: #fff;">
+                <header>
+                    <h2 style="margin-top: 0; color: #333; font-size: 1.5rem;">${escapeHtml(tab.title)}</h2>
+                </header>
+                <div style="line-height: 1.6; color: #555;">
+                    ${escapeHtml(tab.content).replace(/\n/g, '<br>')}
+                </div>
+            </article>`
+        ).join('\n        ');
 
-        const htmlTemplate = `
-<!DOCTYPE html>
-<html>
+        const htmlTemplate = `<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Generated Navigation Tabs</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Navigation Tabs</title>
 </head>
-<body style="font-family: Arial, sans-serif; padding: 1.5rem;">
+<body style="font-family: Arial, sans-serif; padding: 1.5rem; margin: 0;">
 
-<h2>Navigation Tabs</h2>
+<header>
+    <h1>Navigation Tabs</h1>
+</header>
 
-<ul style="display: flex; flex-wrap: wrap; list-style: none; padding-left: 0; margin-bottom: 0; border-bottom: 1px solid #dee2e6;">
-  ${tabLinks}
-</ul>
+<main>
+    <nav role="tablist" style="display: flex; flex-wrap: wrap; list-style: none; padding-left: 0; margin-bottom: 0; border-bottom: 1px solid #dee2e6;">
+        ${tabLinks}
+    </nav>
 
-${tabContents}
+    <section style="margin-top: 0;">
+        ${tabContents}
+    </section>
+</main>
 
 <script>
-function openTab(evt, tabName) {
-    var i, tabcontent, tablinks;
-    
-    // Hide all tab content
-    tabcontent = document.getElementsByClassName("tabcontent");
-    for (i = 0; i < tabcontent.length; i++) {
-        tabcontent[i].style.display = "none";
-    }
-    
-    // Reset all tab links
-    tablinks = document.querySelectorAll("ul li a");
-    for (i = 0; i < tablinks.length; i++) {
-        tablinks[i].style.borderColor = "transparent";
-        tablinks[i].style.borderBottomColor = "transparent";
-        tablinks[i].style.backgroundColor = "transparent";
-        tablinks[i].style.color = "#0d6efd";
-    }
-    
-    // Show the selected tab and style the link
-    document.getElementById(tabName).style.display = "block";
-    evt.currentTarget.style.backgroundColor = "#fff";
-    evt.currentTarget.style.borderColor = "#dee2e6 #dee2e6 #fff";
-    evt.currentTarget.style.color = "#495057";
-}
+    // HTML5 compliant JavaScript with modern practices
+    (function() {
+        'use strict';
+        
+        /**
+         * Opens a tab and updates the UI accordingly
+         * @param {Event} evt - The click event
+         * @param {string} tabName - The ID of the tab content to show
+         * @param {HTMLElement} elmnt - The clicked link element
+         */
+        window.openTab = function(evt, tabName, elmnt) {
+            evt.preventDefault();
+            
+            // Get all tab content panels
+            const tabContents = document.querySelectorAll('[data-tab-content="true"]');
+            const tabLinks = document.querySelectorAll('nav[role="tablist"] a');
+            
+            // Hide all tab content panels and update ARIA
+            Array.from(tabContents).forEach(function(content) {
+                content.style.display = 'none';
+                content.setAttribute('aria-hidden', 'true');
+            });
+            
+            // Reset styles and ARIA for all tab links
+            Array.from(tabLinks).forEach(function(link) {
+                link.style.borderColor = 'transparent';
+                link.style.borderBottomColor = 'transparent';
+                link.style.backgroundColor = 'transparent';
+                link.style.color = '#0d6efd';
+                link.setAttribute('aria-selected', 'false');
+                link.setAttribute('tabindex', '-1');
+            });
+            
+            // Show the selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.style.display = 'block';
+                selectedTab.setAttribute('aria-hidden', 'false');
+            }
+            
+            // Apply active styles to the clicked link
+            elmnt.style.backgroundColor = '#fff';
+            elmnt.style.borderColor = '#dee2e6 #dee2e6 #fff';
+            elmnt.style.color = '#495057';
+            elmnt.setAttribute('aria-selected', 'true');
+            elmnt.setAttribute('tabindex', '0');
+        };
 
-// Click the first tab by default
-document.addEventListener("DOMContentLoaded", function() {
-    document.querySelector("ul li a").click();
-});
+        // Automatically activate the first tab when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstTabLink = document.querySelector('nav[role="tablist"] a');
+            if (firstTabLink) {
+                firstTabLink.click();
+            }
+        });
+    })();
 </script>
    
 </body>
-</html> 
-    `;
+</html>`;
         setGeneratedCode(htmlTemplate.trim());
     };
 
-    // Function to copy the generated code to clipboard.
     const handleCopyCode = async () => {
         try {
             await navigator.clipboard.writeText(generatedCode);
@@ -175,7 +214,6 @@ document.addEventListener("DOMContentLoaded", function() {
         setTimeout(() => setCopyButtonText('Copy Code'), 2000);
     };
 
-    // Security Function to prevent XSS attacks
     const escapeHtml = (text: string): string => {
         const div = document.createElement('div');
         div.textContent = text;
