@@ -1,11 +1,10 @@
-
-// import Navbar from '../Components/Navbar';
+import React from 'react';
+import styles from './page.module.css';
 
 export default function Home() {
   return (
-    <div>
-      
-      <h1>Welcome to My Next.js App</h1>
+    <div className={styles.main}>
+      <h1>LMS Code Generator</h1>
     </div>
   );
 }
