@@ -33,19 +33,19 @@ const TabGenerator: React.FC = () => {
         }
     }, []);
 
-    // Save tabs to localStorage whenever they change
+    // Save tabs to localStorage whenever they change.
     useEffect(() => {
         localStorage.setItem('tabGeneratorTabs', JSON.stringify(tabs));
     }, [tabs]);
 
     const handleAddTab = () => {
-        // Check if we've reached the maximum number of tabs
+        // Check if we've reached the maximum number of tabs.
         if (tabs.length >= 15) {
             alert('Maximum of 15 tabs allowed');
             return;
         }
         
-        // Find the next available step number (filling gaps)
+        // Find the next available step number (filling gaps).
         const existingStepNumbers = tabs
             .map(tab => {
                 const match = tab.title.match(/^Step (\d+)$/);
@@ -271,7 +271,7 @@ const TabGenerator: React.FC = () => {
                             />
                         </div>
                         <div className={styles.inputGroup}>
-                            <label htmlFor="tabContentInput">Tab Content (HTML allowed)</label>
+                            <label htmlFor="tabContentInput">Tab Content!</label>
                             <textarea
                                 id="tabContentInput"
                                 className={styles.textareaField}

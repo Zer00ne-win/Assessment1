@@ -4,6 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './HamburgerMenu.module.css';
 
+// Function to set last visited route cookie.
+const setLastVisitedRoute = (route: string) => {
+  document.cookie = `lastVisitedRoute=${route}; path=/; max-age=${60 * 60 * 24 * 30}`; // 30 days
+};
+
+// Function to clear the last visited route cookie.
+const clearLastVisitedRoute = () => {
+  document.cookie = `lastVisitedRoute=; path=/; max-age=0`;
+};
+
 interface NavLink {
   href: string;
   label: string;
@@ -22,6 +32,17 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ navLinks }) => {
     setIsOpen(!isOpen);
   };
 
+  const handleLinkClick = (href: string) => {
+    setIsOpen(false);
+    if (href === '/') {
+      // Clear the cookie when explicitly visiting home page
+      clearLastVisitedRoute();
+    } else {
+      // Set cookie for non-root routes
+      setLastVisitedRoute(href);
+    }
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.hamburger} onClick={toggleMenu}>
@@ -37,7 +58,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ navLinks }) => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => handleLinkClick(link.href)}
                   className={isActive ? styles.activeLink : undefined}
                   aria-current={isActive ? 'page' : undefined}
                 >
