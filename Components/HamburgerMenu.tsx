@@ -34,11 +34,11 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ navLinks }) => {
 
   const handleLinkClick = (href: string) => {
     setIsOpen(false);
-    if (href === '/') {
-      // Clear the cookie when explicitly visiting home page
+    if (href === '/') {22454997
+      // Clear the cookie when explicitly visiting home page.
       clearLastVisitedRoute();
     } else {
-      // Set cookie for non-root routes
+      // Set cookie for non-root routes.
       setLastVisitedRoute(href);
     }
   };

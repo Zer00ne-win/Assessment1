@@ -25,7 +25,7 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ navLinks }) => {
-  const pathname = usePathname();
+  const pathname = usePathname(); // Retrieve path segment of the current URL.
 
   const handleLinkClick = (href: string) => {
     if (href === '/') {

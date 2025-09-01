@@ -6,7 +6,7 @@ const Footer = () => {
 
     return (
         <footer className={styles.footer}>
-            <p>&copy; {currentYear} TLH - 22454997 - {new Date().toLocaleDateString()}</p>
+            <p>&copy; {currentYear} Todd Hawkins - 22454997 - {new Date().toLocaleDateString()}</p>
         </footer>
     );
 };

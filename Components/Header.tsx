@@ -18,9 +18,9 @@ const Header = () => {
         <header className={styles.header}>
             <div className={styles.brand}>
                 <Link href='/' className={styles.title}>
-                    LMS Test
+                    React + NextJS Moodle Application 
                 </Link>
-                <span className={styles.studentNumber}>2245497</span>
+                <span className={styles.studentNumber}>22454997</span>
             </div>
             <div className={styles.navCenter}>
                 <Navbar navLinks={navLinks} />
