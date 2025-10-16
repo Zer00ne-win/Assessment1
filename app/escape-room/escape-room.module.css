@@ -1,0 +1,318 @@
+/* AI Generated Styles */
+
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.title {
+  text-align: center;
+  color: #fff;
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gameArea {
+  display: flex;
+  gap: 2rem;
+  max-width: 1600px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.roomContainer {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+  max-width: 1000px;
+  aspect-ratio: 3/2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  cursor: crosshair;
+}
+
+.backgroundImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.svgOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clickableSvg {
+  width: 100%;
+  height: 100%;
+  pointer-events: all;
+}
+
+.clickableSvg .clickable-area {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clickableSvg .clickable-area:hover circle[fill="rgba(0, 0, 0, 0.3)"] {
+  fill: rgba(255, 255, 255, 0.2);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+.clickableSvg .clickable-area:hover {
+  transform: scale(1.1);
+  transform-origin: center;
+}
+
+.clickableSvg .icon-label {
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.clickableSvg .clickable-area:hover .icon-label {
+  opacity: 1;
+}
+
+.sidebar {
+  flex: 0 0 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.timerBox {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: #fff;
+  text-align: center;
+}
+
+.timerBox h3 {
+  margin: 0 0 1rem 0;
+  color: #ffd700;
+  font-size: 1.2rem;
+}
+
+.timer {
+  font-size: 3rem;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  color: #00ff88;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.timerWarning {
+  color: #ff4444;
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.timeUp {
+  color: #ff4444;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.terminalBox {
+  background: #1a1a1a;
+  border: 2px solid #00ff00;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.terminalHeader {
+  background: #0d0d0d;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #00ff00;
+}
+
+.terminalTitle {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.terminalIndicator {
+  color: #00ff00;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminalOutput {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: #00ff00;
+  background: #0a0a0a;
+  max-height: 300px;
+}
+
+.terminalLine {
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.terminalInputForm {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #0d0d0d;
+  border-top: 1px solid #00ff00;
+}
+
+.terminalPrompt {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.terminalInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+.terminalInput::placeholder {
+  color: rgba(0, 255, 0, 0.4);
+}
+
+.terminalInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.challengeForm {
+  background: #0d0d0d;
+  padding: 1rem;
+  border-top: 1px solid #00ff00;
+}
+
+.challengeInputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.challengeInput {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #00ff00;
+  border-radius: 4px;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.challengeInput::placeholder {
+  color: rgba(0, 255, 0, 0.4);
+}
+
+.challengeInput:focus {
+  outline: none;
+  border-color: #00ff88;
+  box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+.challengeInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.challengeButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.submitButton,
+.cancelButton {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submitButton {
+  background: #00ff00;
+  color: #000;
+}
+
+.submitButton:hover {
+  background: #00ff88;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.cancelButton {
+  background: #333;
+  color: #fff;
+}
+
+.cancelButton:hover {
+  background: #555;
+}
+
+@media (max-width: 768px) {
+  .gameArea {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    flex: 1;
+    width: 100%;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+  }
+}
