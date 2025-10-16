@@ -106,6 +106,23 @@ const ChallengeEditor: React.FC<ChallengeEditorProps> = ({ onComplete, onBack, o
       setCurrentIndex(nextIndex);
       setEditingChallenge(updatedChallenges[nextIndex]);
     } else {
+      // Validate ALL challenges are complete before allowing completion
+      const incompleteChallenge = updatedChallenges.find(
+        (c) => !c.title.trim() || !c.description.trim() || !c.solution.trim()
+      );
+
+      if (incompleteChallenge) {
+        const challengeIndex = updatedChallenges.indexOf(incompleteChallenge);
+        alert(
+          `Please complete all challenges before proceeding.\n\n` +
+          `${incompleteChallenge.name} (Challenge ${challengeIndex + 1}) is incomplete.`
+        );
+        // Navigate to the first incomplete challenge
+        setCurrentIndex(challengeIndex);
+        setEditingChallenge(updatedChallenges[challengeIndex]);
+        return;
+      }
+
       onComplete(updatedChallenges);
     }
   };
