@@ -1,0 +1,381 @@
+/*AI Gen Styles*/
+
+.setupContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.setupCard {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.title {
+  color: #fff;
+  font-size: 2rem;
+  margin: 0 0 0.5rem 0;
+  text-align: center;
+}
+
+.subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin: 0 0 2rem 0;
+}
+
+.progressBar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.progressStep {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.progressStep.active {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: #ffd700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.progressStep.completed {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: #00ff88;
+}
+
+.progressIcon {
+  font-size: 2rem;
+}
+
+.progressName {
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.currentChallenge {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(255, 215, 0, 0.1);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+}
+
+.challengeInfo {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.challengeIcon {
+  font-size: 3rem;
+}
+
+.challengeInfo h3 {
+  color: #ffd700;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.3rem;
+}
+
+.challengeInfo p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.completedMessage {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0, 255, 136, 0.1);
+  border: 2px solid rgba(0, 255, 136, 0.3);
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.completedMessage h3 {
+  color: #00ff88;
+  margin: 1rem 0 0.5rem 0;
+}
+
+.completedMessage p {
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.imageContainer {
+  margin: 2rem 0;
+}
+
+.imageWrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  background: #000;
+}
+
+.setupImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 0.3s ease;
+}
+
+.setupImage:hover {
+  opacity: 0.9;
+}
+
+.areaMarker {
+  position: absolute;
+  border: 3px solid;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 20px currentColor;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 1;
+  }
+}
+
+.markerIcon {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.markerLabel {
+  font-size: 0.7rem;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+.hint {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background: rgba(0, 150, 255, 0.1);
+  border-left: 3px solid #0096ff;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+
+.placedList {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.placedList h3 {
+  color: #fff;
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+}
+
+.placedItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.placedItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(5px);
+}
+
+.placedInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.placedIcon {
+  font-size: 2rem;
+}
+
+.placedDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.placedDetails strong {
+  color: #fff;
+  font-size: 1rem;
+}
+
+.placedDetails small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+  font-family: 'Courier New', monospace;
+}
+
+.placedControls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.placedControls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.radiusSlider {
+  width: 100px;
+  cursor: pointer;
+}
+
+.placedControls span {
+  color: #00ff88;
+  font-weight: bold;
+  min-width: 45px;
+  font-family: 'Courier New', monospace;
+}
+
+.removeButton {
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid rgba(255, 68, 68, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+}
+
+.removeButton:hover {
+  background: rgba(255, 68, 68, 0.3);
+  transform: scale(1.1);
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.backButton,
+.resetButton,
+.startButton {
+  padding: 0.875rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.resetButton {
+  background: rgba(255, 165, 0, 0.2);
+  border: 2px solid rgba(255, 165, 0, 0.4);
+  color: #ffa500;
+}
+
+.resetButton:hover {
+  background: rgba(255, 165, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.startButton {
+  background: linear-gradient(135deg, #00ff88 0%, #00cc6f 100%);
+  color: #000;
+  box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3);
+}
+
+.startButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 255, 136, 0.4);
+}
+
+@media (max-width: 768px) {
+  .setupCard {
+    padding: 1.5rem;
+  }
+
+  .progressBar {
+    grid-template-columns: 1fr;
+  }
+
+  .challengeInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .placedItem {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .placedControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .buttonGroup {
+    flex-direction: column;
+  }
+
+  .backButton,
+  .resetButton,
+  .startButton {
+    width: 100%;
+  }
+}
