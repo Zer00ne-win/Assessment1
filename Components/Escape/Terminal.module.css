@@ -1,0 +1,317 @@
+/* AI Generated Styles */
+
+.terminalBox {
+  background: #1a1a1a;
+  border: 2px solid #00ff00;
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+.terminalHeader {
+  background: #0d0d0d;
+  padding: 0.75rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #00ff00;
+}
+
+.terminalTitle {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+}
+
+.terminalIndicator {
+  color: #00ff00;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.terminalOutput {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: #00ff00;
+  background: #0a0a0a;
+  max-height: 300px;
+}
+
+.terminalLine {
+  margin-bottom: 0.25rem;
+  line-height: 1.4;
+}
+
+.terminalInputForm {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #0d0d0d;
+  border-top: 1px solid #00ff00;
+}
+
+.terminalPrompt {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.terminalInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+}
+
+.terminalInput::placeholder {
+  color: rgba(0, 255, 0, 0.4);
+}
+
+.terminalInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.challengeForm {
+  background: #0d0d0d;
+  padding: 1rem;
+  border-top: 1px solid #00ff00;
+}
+
+.challengeInputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.editorWrapper {
+  width: 100%;
+  border: 1px solid #00ff00;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
+}
+
+.challengeInput {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #00ff00;
+  border-radius: 4px;
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.challengeInput::placeholder {
+  color: rgba(0, 255, 0, 0.4);
+}
+
+.challengeInput:focus {
+  outline: none;
+  border-color: #00ff88;
+  box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
+}
+
+.challengeInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.challengeButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.submitButton,
+.cancelButton {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submitButton {
+  background: #00ff00;
+  color: #000;
+}
+
+.submitButton:hover {
+  background: #00ff88;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.cancelButton {
+  background: #333;
+  color: #fff;
+}
+
+.cancelButton:hover {
+  background: #555;
+}
+
+/* Challenge Panel (Split Screen) */
+.challengePanel {
+  background: #1a1a1a;
+  border: 2px solid #00ff00;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+  margin-top: 1rem;
+  max-height: calc(100vh - 200px);
+}
+
+.challengeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid #00ff00;
+  background: #0d0d0d;
+}
+
+.challengeTitle {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.closeButton {
+  background: transparent;
+  border: 2px solid #00ff00;
+  color: #00ff00;
+  font-size: 1.2rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.closeButton:hover {
+  background: #00ff00;
+  color: #000;
+  transform: rotate(90deg);
+}
+
+.challengeDescription {
+  padding: 1rem 1.5rem;
+  background: #0d0d0d;
+  border-bottom: 1px solid #00ff00;
+}
+
+.challengeDescription p {
+  color: #00ff88;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.editorSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.5rem;
+  overflow: hidden;
+}
+
+.editorLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.editorLabel span {
+  color: #00ff00;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.hintButton {
+  background: transparent;
+  border: 1px solid #ffaa00;
+  color: #ffaa00;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hintButton:hover {
+  background: #ffaa00;
+  color: #000;
+  box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+}
+
+.challengeFooter {
+  padding: 1rem 1.5rem;
+  border-top: 2px solid #00ff00;
+  background: #0d0d0d;
+}
+
+.challengeFooter .submitButton {
+  width: 100%;
+  padding: 0.75rem;
+  background: #00ff00;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.challengeFooter .submitButton:hover:not(:disabled) {
+  background: #00ff88;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+  transform: translateY(-1px);
+}
+
+.challengeFooter .submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #006600;
+}
